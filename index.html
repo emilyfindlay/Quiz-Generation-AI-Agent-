@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="config.js"></script>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --cream: #f5f0e8;
+    --green: #2d5a3d;
+    --pink: #e8b4bc;
+    --pink-light: #f2d4d8;
+    --text: #1a2e1f;
+    --muted: #7a8c7e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  .stripe-bar {
+    background: repeating-linear-gradient(
+      90deg,
+      var(--green) 0px, var(--green) 18px,
+      var(--pink) 18px, var(--pink) 36px
+    );
+    height: 14px;
+  }
+
+  .header {
+    background: var(--cream);
+    padding: 28px 32px 20px;
+    border-bottom: 2px solid var(--green);
+    text-align: center;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: var(--green);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .header p {
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .ticker {
+    background: var(--green);
+    color: var(--pink-light);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 7px 0;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 18s linear infinite;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .main { padding: 28px 24px; max-width: 680px; margin: 0 auto; }
+
+  label {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  textarea {
+    width: 100%;
+    height: 150px;
+    background: white;
+    border: 2px solid var(--green);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    padding: 14px;
+    resize: vertical;
+    outline: none;
+    margin-bottom: 20px;
+  }
+
+  textarea:focus { border-color: var(--pink); }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .mode-btn {
+    background: white;
+    border: 2px solid var(--green);
+    color: var(--green);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 11px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .mode-btn:hover { background: var(--pink-light); }
+  .mode-btn.active { background: var(--green); color: var(--cream); }
+
+  .generate-btn {
+    width: 100%;
+    background: var(--green);
+    color: var(--cream);
+    border: none;
+    padding: 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    margin-bottom: 10px;
+  }
+
+  .generate-btn:hover { opacity: 0.85; }
+  .generate-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .try-again-btn {
+    width: 100%;
+    background: transparent;
+    border: 2px solid var(--pink);
+    color: var(--green);
+    padding: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: none;
+    margin-bottom: 20px;
+    transition: all 0.15s;
+  }
+
+  .try-again-btn:hover { background: var(--pink-light); }
+
+  .score-bar {
+    background: var(--pink-light);
+    border: 2px solid var(--pink);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .score-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .score-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--green);
+  }
+
+  .card {
+    background: white;
+    border: 2px solid var(--green);
+    padding: 22px;
+    margin-bottom: 14px;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    margin-bottom: 12px;
+  }
+
+  .badge-mc { background: var(--green); color: var(--cream); }
+  .badge-tf { background: var(--pink); color: var(--green); }
+  .badge-flash { background: var(--cream); color: var(--green); border: 1px solid var(--green); }
+
+  .q-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+
+  .option-btn {
+    display: block;
+    width: 100%;
+    background: var(--cream);
+    border: 1.5px solid #ccc;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+  }
+
+  .option-btn:hover:not(:disabled) { border-color: var(--green); background: white; }
+  .option-btn.correct { background: rgba(45,90,61,0.1); border-color: var(--green); color: var(--green); font-weight: 500; }
+  .option-btn.wrong { background: rgba(232,180,188,0.3); border-color: var(--pink); color: #8b3a4a; }
+
+  .flashcard-inner {
+    background: var(--cream);
+    border: 1.5px dashed var(--green);
+    padding: 16px;
+    cursor: pointer;
+  }
+
+  .flashcard-inner:hover { border-color: var(--pink); }
+  .flash-front { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700; }
+  .flash-back { color: var(--green); margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--pink); display: none; font-size: 0.9rem; line-height: 1.5; }
+  .flash-back.show { display: block; }
+  .flash-hint { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
+
+  .feedback { margin-top: 10px; font-size: 0.85rem; font-weight: 500; }
+
+  .loading-msg {
+    text-align: center;
+    padding: 40px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  #quizArea { display: none; }
+</style>
+</head>
+<body>
+
+<div class="stripe-bar"></div>
+
+<div class="header">
+  <h1>Quiz Generator</h1>
+  <p>Paste your notes &amp; get quizzed</p>
+</div>
+
+<div class="ticker">
+  <span class="ticker-inner">
+    ✦ STUDY SMARTER &nbsp;&nbsp;&nbsp; ✦ QUIZ YOURSELF &nbsp;&nbsp;&nbsp; ✦ FLASHCARDS &nbsp;&nbsp;&nbsp; ✦ TRUE OR FALSE &nbsp;&nbsp;&nbsp; ✦ MULTIPLE CHOICE &nbsp;&nbsp;&nbsp; ✦ STUDY SMARTER &nbsp;&nbsp;&nbsp; ✦ QUIZ YOURSELF &nbsp;&nbsp;&nbsp; ✦ FLASHCARDS &nbsp;&nbsp;&nbsp; ✦ TRUE OR FALSE &nbsp;&nbsp;&nbsp; ✦ MULTIPLE CHOICE &nbsp;&nbsp;&nbsp;
+  </span>
+</div>
+
+<div class="main">
+
+  <label>Your Notes</label>
+  <textarea id="notesInput" placeholder="Paste your lecture notes, Notion content, or any study material here..."></textarea>
+
+  <label>Quiz Type</label>
+  <div class="mode-grid">
+    <button class="mode-btn active" data-mode="mixed">🎲 Mixed</button>
+    <button class="mode-btn" data-mode="mc">Multiple Choice</button>
+    <button class="mode-btn" data-mode="tf">True or False</button>
+    <button class="mode-btn" data-mode="flash">Flashcards</button>
+  </div>
+
+  <button class="generate-btn" id="generateBtn" onclick="generateQuiz()">Generate My Quiz →</button>
+  <button class="try-again-btn" id="tryAgainBtn" onclick="generateQuiz()">↻ New Questions</button>
+
+  <div id="quizArea"></div>
+
+</div>
+
+<div class="stripe-bar" style="margin-top:40px;"></div>
+
+<script>
+  let selectedMode = 'mixed';
+  let score = 0;
+  let total = 0;
+
+  document.querySelectorAll('.mode-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedMode = btn.dataset.mode;
+    });
+  });
+
+  async function generateQuiz() {
+    const notes = document.getElementById('notesInput').value.trim();
+    if (!notes) { alert('Paste some notes first!'); return; }
+
+    const quizArea = document.getElementById('quizArea');
+    const generateBtn = document.getElementById('generateBtn');
+    const tryAgainBtn = document.getElementById('tryAgainBtn');
+
+    quizArea.style.display = 'block';
+    quizArea.innerHTML = '<div class="loading-msg">Building your quiz...</div>';
+    generateBtn.disabled = true;
+    generateBtn.textContent = 'Generating...';
+    tryAgainBtn.style.display = 'none';
+    score = 0; total = 0;
+
+    const prompts = {
+      mixed: 'Generate: 2 multiple choice, 2 true/false, and 2 flashcard questions.',
+      mc: 'Generate 5 multiple choice questions.',
+      tf: 'Generate 5 true or false questions.',
+      flash: 'Generate 5 flashcard questions.'
+    };
+
+    const prompt = `Based on these notes, ${prompts[selectedMode]}
+Return ONLY a JSON array, no explanation, no markdown, no backticks.
+Multiple choice: {"type":"mc","question":"...","options":["A","B","C","D"],"answer":"A"}
+True/false: {"type":"tf","question":"...","answer":"True"}
+Flashcard: {"type":"flash","front":"term","back":"definition"}
+NOTES:
+${notes}`;
+
+    try {
+      const response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': API_KEY,
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true'
+        },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-5',
+          max_tokens: 1000,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+
+      const data = await response.json();
+      let text = data.content[0].text;
+      text = text.replace(/```json|```/g, '').trim();
+      const questions = JSON.parse(text);
+      total = questions.filter(q => q.type !== 'flash').length;
+      renderQuestions(questions);
+      tryAgainBtn.style.display = 'block';
+
+    } catch (err) {
+      console.error(err);
+      quizArea.innerHTML = '<p style="color:#8b3a4a; padding:20px;">Something went wrong. Check the console.</p>';
+    }
+
+    generateBtn.disabled = false;
+    generateBtn.textContent = 'Generate My Quiz →';
+  }
+
+  function updateScore() {
+    const bar = document.getElementById('scoreBar');
+    if (bar) bar.textContent = `${score} / ${total}`;
+  }
+
+  function renderQuestions(questions) {
+    const quizArea = document.getElementById('quizArea');
+    quizArea.innerHTML = `
+      <div class="score-bar">
+        <span class="score-label">Score</span>
+        <span class="score-val" id="scoreBar">0 / ${total}</span>
+      </div>`;
+
+    questions.forEach(function(q, i) {
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      if (q.type === 'mc') {
+        card.innerHTML = `
+          <span class="badge badge-mc">Multiple Choice</span>
+          <div class="q-text">Q${i+1}. ${q.question}</div>
+          ${q.options.map(opt => `<button class="option-btn" onclick="checkAnswer(this,'${opt.replace(/'/g,"\\'")}','${q.answer.replace(/'/g,"\\'")}','fb-${i}')">${opt}</button>`).join('')}
+          <div class="feedback" id="fb-${i}"></div>`;
+
+      } else if (q.type === 'tf') {
+        card.innerHTML = `
+          <span class="badge badge-tf">True or False</span>
+          <div class="q-text">Q${i+1}. ${q.question}</div>
+          <button class="option-btn" onclick="checkAnswer(this,'True','${q.answer}','fb-${i}')">True</button>
+          <button class="option-btn" onclick="checkAnswer(this,'False','${q.answer}','fb-${i}')">False</button>
+          <div class="feedback" id="fb-${i}"></div>`;
+
+      } else if (q.type === 'flash') {
+        card.innerHTML = `
+          <span class="badge badge-flash">Flashcard</span>
+          <div class="flashcard-inner" onclick="flipCard(this)">
+            <div class="flash-front">${q.front}</div>
+            <div class="flash-back">${q.back}</div>
+            <div class="flash-hint">Tap to reveal →</div>
+          </div>`;
+      }
+
+      quizArea.appendChild(card);
+    });
+  }
+
+  function checkAnswer(btn, selected, correct, feedbackId) {
+    btn.closest('.card').querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+    const feedback = document.getElementById(feedbackId);
+    if (selected === correct) {
+      btn.classList.add('correct');
+      feedback.textContent = '✓ Correct!';
+      feedback.style.color = '#2d5a3d';
+      score++;
+    } else {
+      btn.classList.add('wrong');
+      feedback.textContent = `✗ Correct answer: ${correct}`;
+      feedback.style.color = '#8b3a4a';
+      btn.closest('.card').querySelectorAll('.option-btn').forEach(b => {
+        if (b.textContent.trim() === correct) b.classList.add('correct');
+      });
+    }
+    updateScore();
+  }
+
+  function flipCard(el) {
+    const back = el.querySelector('.flash-back');
+    const hint = el.querySelector('.flash-hint');
+    back.classList.toggle('show');
+    hint.textContent = back.classList.contains('show') ? 'Tap to hide' : 'Tap to reveal →';
+  }
+</script>
+</body>
+</html>
+
